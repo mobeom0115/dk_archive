@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>임용 공부 아카이브</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #1b1d21;
+      --muted: #5c626d;
+      --line: #e5e0d6;
+      --accent: #2c4c63;
+      --accent-soft: #eef3f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 72px; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+    .eyebrow { font-size: 12px; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+    h1 { margin: 4px 0 6px; font-size: 28px; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    button {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">2029 IM-YONG ARCHIVE</div>
+        <h1>음악·교육학 공부 정리</h1>
+        <p class="sub">전공 이론·실기 메모와 교직/임용 핵심 체크리스트를 한곳에 모으는 개인 아카이브</p>
+      </div>
+      <div class="badge">D-2년 로드맵</div>
+    </header>
+
+    <div class="controls" id="filters">
+      <button class="active" data-filter="all">전체</button>
+      <button data-filter="major">전공</button>
+      <button data-filter="pedagogy">교육학·임용</button>
+    </div>
+
+    <section class="grid" id="cards">
+      <article class="card" data-cat="major">
+        <span class="tag">화성학</span>
+        <h2>이명동음 전조 &amp; 증6화음</h2>
+        <p>감7화음 대칭 구조, 2차 속화음 기능 전환, 문제 풀이 오답 포인트 정리.</p>
+      </article>
+      <article class="card" data-cat="major">
+        <span class="tag">음악사 · 국악</span>
+        <h2>서양음악사 &amp; 국악개론</h2>
+        <p>시대별 양식 비교표와 악기·장단·형식 키워드 요약.</p>
+      </article>
+      <article class="card" data-cat="pedagogy">
+        <span class="tag">교수법 · 특수</span>
+        <h2>달크로즈 &amp; 특수교육학</h2>
+        <p>유리드믹스 수업안 구조와 중등 특수교육 면접 답변 초안.</p>
+      </article>
+    </section>
+
+    <footer>친구 공유용 요약본 · 개인 필기·기출 원본은 로컬 별도 보관</footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('#filters button');
+    const cards = document.querySelectorAll('#cards .card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
