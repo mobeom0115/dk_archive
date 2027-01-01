@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
+  <meta name="google" content="notranslate" />
   <title>DK 아카이브</title>
   <style>
     :root {
@@ -23,12 +24,48 @@
       color: var(--ink);
       line-height: 1.5;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 72px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 64px; }
+
+    /* 우측 상단 부유 DK 로고 */
+    .floating-logo {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 40;
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.04em;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(27, 29, 33, 0.10);
+      cursor: pointer;
+      animation: dkFloat 3.4s ease-in-out infinite;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .floating-logo.is-hidden { display: none; }
+
+    @keyframes dkFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(-1.5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floating-logo { animation: none; }
+    }
+
     header {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 28px 30px;
+      padding-right: 84px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -42,7 +79,7 @@
       font-weight: 700;
       word-break: break-all;
     }
-    h1 { margin: 4px 0 6px; font-size: 32px; letter-spacing: -0.02em; }
+    h1 { margin: 4px 0 0; font-size: 32px; letter-spacing: -0.02em; }
     .badge {
       background: var(--accent-soft);
       color: var(--accent);
@@ -52,7 +89,7 @@
       font-weight: 600;
     }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
-    button {
+    .filter-btn {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
@@ -61,8 +98,14 @@
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
-    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
@@ -72,7 +115,14 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card.is-hidden { display: none; }
     .tag {
       align-self: flex-start;
       font-size: 12px;
@@ -87,11 +137,85 @@
       font-size: 28px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
-    footer { margin-top: 32px; color: var(--muted); font-size: 12px; text-align: center; }
+    .card-meta {
+      margin-top: auto;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .sub-view { display: none; }
+    .sub-view.is-open { display: block; }
+    .home-view.is-hidden { display: none; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 22px 0 16px;
+      touch-action: manipulation;
+    }
+    .sub-header { margin-bottom: 18px; }
+    .sub-header h2 {
+      margin: 8px 0 4px;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+    .sub-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .folder-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .folder-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .folder-name { font-size: 17px; font-weight: 600; }
+    .folder-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .folder-arrow { font-size: 18px; color: var(--accent); flex-shrink: 0; }
+    .site-footer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #7a808a;
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: center;
+    }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .footer-note {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: #969ca6;
+    }
   </style>
 </head>
 <body>
+  <button type="button" id="floatingLogo" class="floating-logo" aria-label="맨 위로 이동">DK</button>
+
   <div class="wrap">
     <header>
       <div>
@@ -101,30 +225,205 @@
       <div class="badge">D-2년 로드맵</div>
     </header>
 
-    <div class="controls" id="filters">
-      <button class="active" data-filter="all">전체</button>
-      <button data-filter="major">전공</button>
-      <button data-filter="pedagogy">교육학</button>
-    </div>
+    <main id="homeView" class="home-view">
+      <div class="controls" id="filters" role="tablist">
+        <button type="button" class="filter-btn active" data-filter="all">전체</button>
+        <button type="button" class="filter-btn" data-filter="major">전공</button>
+        <button type="button" class="filter-btn" data-filter="pedagogy">교육학</button>
+      </div>
 
-    <section class="grid" id="cards">
-      <article class="card" data-cat="major">
-        <span class="tag">전공</span>
-        <h2>악전</h2>
-      </article>
-      <article class="card" data-cat="major">
-        <span class="tag">전공</span>
-        <h2>화성학</h2>
-      </article>
-      <article class="card" data-cat="major">
-        <span class="tag">전공</span>
-        <h2>서음사</h2>
-      </article>
-      <article class="card" data-cat="major">
-        <span class="tag">전공</span>
-        <h2>국악</h2>
-      </article>
-      <article class="card" data-cat="pedagogy">
-        <span class="tag">교육학</span>
-        <h2>교육학</h2>
-      </article>
+      <section class="grid" id="cards"></section>
+    </main>
+
+    <section id="subView" class="sub-view" aria-live="polite">
+      <button type="button" id="backBtn" class="back-btn">← 전체 목록으로</button>
+      <div class="sub-header">
+        <span id="subTag" class="tag"></span>
+        <h2 id="subTitle"></h2>
+        <p id="subDesc"></p>
+      </div>
+      <div id="subList" class="folder-list"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-meta">
+        <span>운영자: 이도경 (DK 아카이브)</span>
+        <span>·</span>
+        <span>문의: example@domain.com</span>
+        <span>·</span>
+        <span>업데이트: 2027.01</span>
+      </div>
+      <p class="footer-note">임용 대비 개인 정리 아카이브 · 외부 공개용 요약본</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const DATA = [
+        {
+          id: 'theory',
+          cat: 'major',
+          tag: '전공',
+          title: '악전',
+          desc: '기초 이론·음정·음계·리듬 정리',
+          groups: [
+            { name: '음정 · 음계', desc: '장·단·증·감 음정, 교회선법, 음계 구조' },
+            { name: '박자 · 리듬', desc: '단·복박자, 혼합박자, 당김음' },
+            { name: '기호 · 용어', desc: '셈여림, 빠르기말, 악곡 형식 용어' }
+          ]
+        },
+        {
+          id: 'harmony',
+          cat: 'major',
+          tag: '전공',
+          title: '화성학',
+          desc: '기능화성부터 전조·현대화성까지',
+          groups: [
+            { name: '온음계적 화성', desc: '3화음·7화음, 전위, 종지, 성부 진행' },
+            { name: '변화화음 · 전조', desc: '부속화음, 증6화음, 나폴리6, 이명동음 전조' },
+            { name: '현대화성 · 분석', desc: '비기능화성, 4도·5도 화음, 기출 악보 분석' }
+          ]
+        },
+        {
+          id: 'western-history',
+          cat: 'major',
+          tag: '전공',
+          title: '서음사',
+          desc: '시대별 양식·작곡가·작품 요약',
+          groups: [
+            { name: '고대 · 중세 · 르네상스', desc: '그레고리오 성가, 다성음악, 마드리갈' },
+            { name: '바로크 · 고전', desc: '대위법, 푸가, 소나타 형식, 교향곡' },
+            { name: '낭만 · 20세기 이후', desc: '표제음악, 인상주의, 표현주의, 현대음악' }
+          ]
+        },
+        {
+          id: 'gugak',
+          cat: 'major',
+          tag: '전공',
+          title: '국악',
+          desc: '정악·민속악·이론 핵심 정리',
+          groups: [
+            { name: '국악 이론', desc: '12율명, 율려, 정간보, 장단, 악기 분류' },
+            { name: '정악', desc: '영산회상, 종묘제례악, 보허자, 대취타' },
+            { name: '민속악', desc: '판소리, 산조, 시나위, 지역별 민요 토리' }
+          ]
+        },
+        {
+          id: 'education',
+          cat: 'pedagogy',
+          tag: '교육학',
+          title: '교육학',
+          desc: '교직이론·특수교육·음악교수법·면접',
+          groups: [
+            { name: '특수교육학개론', desc: '핵심 개념, 통합교육, 개별화교육계획' },
+            { name: '음악교수법', desc: '달크로즈, 코다이, 오르프, 고든' },
+            { name: '수업지도안 · 면접', desc: '수업 실연 구조, 중등 면접 답변 초안' }
+          ]
+        }
+      ];
+
+      const homeView = document.getElementById('homeView');
+      const subView = document.getElementById('subView');
+      const floatingLogo = document.getElementById('floatingLogo');
+      const cardsEl = document.getElementById('cards');
+      const filtersEl = document.getElementById('filters');
+      const backBtn = document.getElementById('backBtn');
+      const subTag = document.getElementById('subTag');
+      const subTitle = document.getElementById('subTitle');
+      const subDesc = document.getElementById('subDesc');
+      const subList = document.getElementById('subList');
+
+      let currentFilter = 'all';
+
+      function renderCards() {
+        cardsEl.innerHTML = DATA.map((item) => `
+          <button type="button" class="card" data-id="${item.id}" data-cat="${item.cat}">
+            <span class="tag">${item.tag}</span>
+            <h2>${item.title}</h2>
+            <span class="card-meta">소그룹 ${item.groups.length}개 · 열기 →</span>
+          </button>
+        `).join('');
+        applyFilter(currentFilter);
+      }
+
+      function applyFilter(filter) {
+        currentFilter = filter;
+        filtersEl.querySelectorAll('.filter-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.filter === filter);
+        });
+        cardsEl.querySelectorAll('.card').forEach((card) => {
+          const match = filter === 'all' || card.dataset.cat === filter;
+          card.classList.toggle('is-hidden', !match);
+        });
+      }
+
+      function openFolder(id) {
+        const item = DATA.find((d) => d.id === id);
+        if (!item) return;
+
+        subTag.textContent = item.tag;
+        subTitle.textContent = item.title;
+        subDesc.textContent = item.desc;
+        subList.innerHTML = item.groups.map((g) => `
+          <div class="folder-item">
+            <div>
+              <div class="folder-name">${g.name}</div>
+              <div class="folder-desc">${g.desc}</div>
+            </div>
+            <span class="folder-arrow">›</span>
+          </div>
+        `).join('');
+
+        homeView.classList.add('is-hidden');
+        subView.classList.add('is-open');
+        floatingLogo.classList.add('is-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showHome() {
+        subView.classList.remove('is-open');
+        homeView.classList.remove('is-hidden');
+        floatingLogo.classList.remove('is-hidden');
+      }
+
+      function syncFromHash() {
+        const id = location.hash.replace('#', '').trim();
+        if (id && DATA.some((d) => d.id === id)) {
+          openFolder(id);
+        } else {
+          showHome();
+        }
+      }
+
+      floatingLogo.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      filtersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        applyFilter(btn.dataset.filter);
+      });
+
+      cardsEl.addEventListener('click', (e) => {
+        const card = e.target.closest('.card');
+        if (!card) return;
+        location.hash = card.dataset.id;
+      });
+
+      backBtn.addEventListener('click', () => {
+        if (location.hash) {
+          location.hash = '';
+        } else {
+          showHome();
+        }
+      });
+
+      window.addEventListener('hashchange', syncFromHash);
+
+      renderCards();
+      syncFromHash();
+    })();
+  </script>
+</body>
+</html>
